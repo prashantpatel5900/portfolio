@@ -1,0 +1,58 @@
+/* =====================================================
+   CONTACT PAGE STYLES (contact.html): contact info list, social icons area and the message form.
+   ===================================================== */
+
+.cgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 30px;
+}
+
+.info a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding .3s, color .3s;
+}
+
+.info a:hover {
+  padding-left: 12px;
+  color: var(--b);
+}
+
+.info small {
+  display: block;
+  color: var(--mut);
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+#ok {
+  display: none;
+  color: #22c55e;
+}
+
+@media(max-width:760px) {
+  .cgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* social icons inside the contact card: keep them centered in their boxes */
+.info .soc a {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  gap: 0;
+}
+
+.info .soc a:hover {
+  padding: 0;
+  color: #fff;
+}

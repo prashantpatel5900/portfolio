@@ -1,0 +1,110 @@
+/* =====================================================
+   ABOUT PAGE STYLES (about.html): photo, about text, skill bars, journey timeline.
+   ===================================================== */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.photo {
+  aspect-ratio: 4/5;
+  border-radius: 28px;
+  background: linear-gradient(150deg, var(--a), var(--b) 60%, var(--c));
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-family: var(--d);
+  font-size: 5rem;
+  font-weight: 800;
+  color: #fff;
+  transform: rotate(-3deg);
+  transition: transform .5s;
+  box-shadow: 0 30px 60px -25px var(--a);
+}
+
+.photo:hover {
+  transform: rotate(0) scale(1.03);
+}
+
+.photo small {
+  position: absolute;
+  bottom: 16px;
+  font: 500 .8rem var(--s);
+  opacity: .85;
+}
+
+.about p {
+  color: var(--mut);
+  margin: 14px 0;
+  max-width: 62ch;
+}
+
+.bar {
+  margin: 18px 0;
+}
+
+.bar div {
+  display: flex;
+  justify-content: space-between;
+  font-size: .95rem;
+  margin-bottom: 6px;
+}
+
+.bar i {
+  display: block;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.bar i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--a), var(--b));
+  transition: width 1.4s cubic-bezier(.2, .8, .2, 1);
+}
+
+.show .bar i::after {
+  width: var(--w);
+}
+
+.tl {
+  margin-top: 44px;
+  border-left: 2px solid var(--line);
+  padding-left: 26px;
+  display: grid;
+  gap: 26px;
+}
+
+.tl div {
+  position: relative;
+}
+
+.tl div::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--b);
+  box-shadow: 0 0 0 5px var(--bg);
+}
+
+.tl small {
+  color: var(--mut);
+}
+
+@media(max-width:760px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}

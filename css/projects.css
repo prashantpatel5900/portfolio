@@ -1,0 +1,75 @@
+/* =====================================================
+   PROJECTS PAGE STYLES (projects.html): filter buttons and project cards.
+   ===================================================== */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 34px;
+}
+
+.filters button {
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--mut);
+  cursor: pointer;
+  font: inherit;
+  transition: .3s;
+}
+
+.filters button.on {
+  color: #fff;
+  background: linear-gradient(120deg, var(--a), var(--b));
+  border-color: transparent;
+}
+
+.grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 22px;
+}
+
+.proj {
+  padding: 0;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform .15s, opacity .4s;
+  will-change: transform;
+  display: block;
+}
+
+.proj.hide {
+  display: none;
+}
+
+.proj:hover .thumb::after {
+  transform: translateX(120%);
+}
+
+.proj .in {
+  padding: 22px;
+}
+
+.proj p {
+  color: var(--mut);
+  font-size: .95rem;
+  margin: 6px 0 14px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags span {
+  font-size: .8rem;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--mut);
+}
